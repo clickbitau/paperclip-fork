@@ -259,3 +259,14 @@ A change is done when all are true:
 ## Design system
 
 `DESIGN.md` at the repo root is the source of truth for UI design decisions. The token-only rule applies to all `ui/` changes: every color, spacing, radius, type, shadow, and motion value in `ui/src/components/**` and `ui/src/pages/**` comes from the token layer in `ui/src/index.css` — no hex, raw px, arbitrary Tailwind bracket values, or raw `font-size`/`fontSize` declarations in components, outside the documented allowlist in `ui/src/index.css`. Run `pnpm check:token-gates` (`scripts/check-token-gates.mjs`) before committing UI changes — it fails on any violation not covered by that allowlist.
+
+## Start every task with a draft pull request
+
+Before changing anything, open a draft pull request for the task, then do the work in it:
+
+1. Create a branch from the latest default branch.
+2. Make a first commit, which may be empty (`git commit --allow-empty -m "Start: <task>"`), push the branch, and open the pull request as a **draft** (`gh pr create --draft`). Give it a plain title and a short description of what the task is.
+3. Commit and push to that branch as you go, so the work can be followed in the pull request.
+4. Mark it ready for review only when the work is finished and the checks pass.
+
+One task, one draft pull request. Never commit straight to the default branch, and don't start work before the draft exists.
